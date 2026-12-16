@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config'
 import svelte from '@astrojs/svelte'
 import icon from 'astro-icon'
 import yaml from '@rollup/plugin-yaml'
-import AstroPWA from '@vite-pwa/astro'
+import { AstroPWAIntegration } from '@vite-pwa/astro'
 import { defineHastPlugin } from 'satteri'
 import { satteri } from '@astrojs/markdown-satteri'
 
@@ -26,18 +26,16 @@ const SITE = 'https://vmail.leopard.in.ua/'
 export default defineConfig({
   site: SITE,
   base: '/',
-  integrations: [icon(), svelte(), AstroPWA({
+  integrations: [icon(), svelte(), AstroPWAIntegration({
     injectRegister: null,
-    strategies: 'injectManifest',
+    strategies: 'buildSW',
     registerType: 'prompt',
-    srcDir: 'src',
-    filename: 'sw.js',
     base: '/',
     scope: '/',
+    maximumFileSizeToCacheInBytes: 3145728,
     includeAssets: ['favicon.svg', 'favicon.ico', 'icon-192x192.png', 'icon-512x512.png', 'maskable_icon.png'],
-    injectManifest: {
-      maximumFileSizeToCacheInBytes: 3145728,
-      globPatterns: ['**/*.{css,js,html}']
+    buildSW: {
+      swSrc: 'src/sw.js'
     },
     devOptions: {
       enabled: true,
@@ -85,7 +83,6 @@ export default defineConfig({
     plugins: [yaml()],
     build: {
       cssCodeSplit: false,
-      minify: 'esbuild',
       chunkSizeWarningLimit: 1024,
       rollupOptions: {
         output: {
