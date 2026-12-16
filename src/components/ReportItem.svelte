@@ -45,8 +45,10 @@
               class="report-item-header-more-link"
               href={report.rules.url}
               target="_blank"
-              rel="noopener noreferrer">More info</a
+              rel="noopener noreferrer"
             >
+              More info
+            </a>
           </div>
         {/if}
       </div>
